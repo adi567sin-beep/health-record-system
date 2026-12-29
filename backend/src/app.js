@@ -65,12 +65,14 @@ app.use(
 
 connectDatabase();
 
-
 app.use(helmet());
 
 app.use(
     cors({
-        origin: "http://localhost:5173"
+        origin: process.env.FRONTEND_URL || "http://localhost:5173",
+        methods: ["GET", "POST", "PATCH", "PUT", "DELETE"],
+        allowedHeaders: ["Content-Type", "Authorization"],
+        credentials: true
     })
 );
 
@@ -114,14 +116,7 @@ app.use(
     aiRoutes
 );
 
-app.use(
-    cors({
-        origin: process.env.FRONTEND_URL || "http://localhost:5173",
-        methods: ["GET", "POST", "PATCH", "PUT", "DELETE"],
-        allowedHeaders: ["Content-Type", "Authorization"],
-        credentials: true
-    })
-);
+
 
 app.use(notFound);
 
